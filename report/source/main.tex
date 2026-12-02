@@ -1,0 +1,1333 @@
+% =====================================================================
+%  Diabetic Retinopathy Screening from Retinal Fundus Images
+%  Final report, Computer Vision, Master in Artificial Intelligence
+%  Compiles with pdfLaTeX + BibTeX (latexmk -pdf main.tex), or on Overleaf.
+%  The bibliography is embedded below.
+% =====================================================================
+\begin{filecontents*}{references.bib}
+@misc{idf_atlas_2021,
+  author = {{International Diabetes Federation}},
+  title = {{IDF} Diabetes Atlas, 10th edition},
+  year = {2021},
+  howpublished = {\url{https://diabetesatlas.org/}},
+}
+@article{teo_prevalence_2021,
+  author = {Teo, Zhen Ling and Tham, Yih-Chung and Yu, Marco and others},
+  title = {Global Prevalence of Diabetic Retinopathy and Projection of Burden through 2045: Systematic Review and Meta-analysis},
+  journal = {Ophthalmology},
+  volume = {128}, number = {11}, pages = {1580--1591}, year = {2021},
+}
+@article{wilkinson_scale_2003,
+  author = {Wilkinson, C. P. and Ferris, Frederick L. and Klein, Ronald E. and others},
+  title = {Proposed International Clinical Diabetic Retinopathy and Diabetic Macular Edema Disease Severity Scales},
+  journal = {Ophthalmology},
+  volume = {110}, number = {9}, pages = {1677--1682}, year = {2003},
+}
+@article{gulshan_jama_2016,
+  author = {Gulshan, Varun and Peng, Lily and Coram, Marc and others},
+  title = {Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs},
+  journal = {JAMA},
+  volume = {316}, number = {22}, pages = {2402--2410}, year = {2016},
+}
+@article{ting_jama_2017,
+  author = {Ting, Daniel Shu Wei and Cheung, Carol Yim-Lui and Lim, Gilbert and others},
+  title = {Development and Validation of a Deep Learning System for Diabetic Retinopathy and Related Eye Diseases Using Retinal Images From Multiethnic Populations With Diabetes},
+  journal = {JAMA},
+  volume = {318}, number = {22}, pages = {2211--2223}, year = {2017},
+}
+@article{abramoff_idx_2018,
+  author = {Abr{\`a}moff, Michael D. and Lavin, Philip T. and Birch, Michele and Shah, Nilay and Folk, James C.},
+  title = {Pivotal Trial of an Autonomous {AI}-Based Diagnostic System for Detection of Diabetic Retinopathy in Primary Care Offices},
+  journal = {npj Digital Medicine},
+  volume = {1}, pages = {39}, year = {2018},
+}
+@article{krause_grader_2018,
+  author = {Krause, Jonathan and Gulshan, Varun and Rahimy, Ehsan and others},
+  title = {Grader Variability and the Importance of Reference Standards for Evaluating Machine Learning Models for Diabetic Retinopathy},
+  journal = {Ophthalmology},
+  volume = {125}, number = {8}, pages = {1264--1272}, year = {2018},
+}
+@misc{aptos_2019,
+  author = {{Asia Pacific Tele-Ophthalmology Society}},
+  title = {{APTOS} 2019 Blindness Detection},
+  year = {2019},
+  howpublished = {Kaggle competition, \url{https://www.kaggle.com/competitions/aptos2019-blindness-detection}},
+}
+@techreport{graham_kaggle_2015,
+  author = {Graham, Ben},
+  title = {Kaggle Diabetic Retinopathy Detection Competition Report},
+  institution = {University of Warwick},
+  year = {2015},
+}
+@inproceedings{deng_imagenet_2009,
+  author = {Deng, Jia and Dong, Wei and Socher, Richard and Li, Li-Jia and Li, Kai and Fei-Fei, Li},
+  title = {{ImageNet}: A Large-Scale Hierarchical Image Database},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2009},
+}
+@inproceedings{he_resnet_2016,
+  author = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title = {Deep Residual Learning for Image Recognition},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2016},
+}
+@inproceedings{huang_densenet_2017,
+  author = {Huang, Gao and Liu, Zhuang and van der Maaten, Laurens and Weinberger, Kilian Q.},
+  title = {Densely Connected Convolutional Networks},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2017},
+}
+@inproceedings{tan_efficientnet_2019,
+  author = {Tan, Mingxing and Le, Quoc V.},
+  title = {{EfficientNet}: Rethinking Model Scaling for Convolutional Neural Networks},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year = {2019},
+}
+@inproceedings{loshchilov_adamw_2019,
+  author = {Loshchilov, Ilya and Hutter, Frank},
+  title = {Decoupled Weight Decay Regularization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2019},
+}
+@inproceedings{loshchilov_sgdr_2017,
+  author = {Loshchilov, Ilya and Hutter, Frank},
+  title = {{SGDR}: Stochastic Gradient Descent with Warm Restarts},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2017},
+}
+@inproceedings{micikevicius_amp_2018,
+  author = {Micikevicius, Paulius and Narang, Sharan and Alben, Jonah and others},
+  title = {Mixed Precision Training},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2018},
+}
+@inproceedings{paszke_pytorch_2019,
+  author = {Paszke, Adam and Gross, Sam and Massa, Francisco and others},
+  title = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2019},
+}
+@misc{wightman_timm_2019,
+  author = {Wightman, Ross},
+  title = {{PyTorch} Image Models},
+  year = {2019},
+  howpublished = {\url{https://github.com/huggingface/pytorch-image-models}},
+}
+@article{cohen_kappa_1968,
+  author = {Cohen, Jacob},
+  title = {Weighted Kappa: Nominal Scale Agreement with Provision for Scaled Disagreement or Partial Credit},
+  journal = {Psychological Bulletin},
+  volume = {70}, number = {4}, pages = {213--220}, year = {1968},
+}
+@book{efron_bootstrap_1993,
+  author = {Efron, Bradley and Tibshirani, Robert J.},
+  title = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall},
+  year = {1993},
+}
+@inproceedings{selvaraju_gradcam_2017,
+  author = {Selvaraju, Ramprasaath R. and Cogswell, Michael and Das, Abhishek and Vedantam, Ramakrishna and Parikh, Devi and Batra, Dhruv},
+  title = {{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization},
+  booktitle = {IEEE International Conference on Computer Vision (ICCV)},
+  year = {2017},
+}
+@article{ojala_lbp_2002,
+  author = {Ojala, Timo and Pietik{\"a}inen, Matti and M{\"a}enp{\"a}{\"a}, Topi},
+  title = {Multiresolution Gray-Scale and Rotation Invariant Texture Classification with Local Binary Patterns},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume = {24}, number = {7}, pages = {971--987}, year = {2002},
+}
+@article{haralick_glcm_1973,
+  author = {Haralick, Robert M. and Shanmugam, K. and Dinstein, Its'hak},
+  title = {Textural Features for Image Classification},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics},
+  volume = {3}, number = {6}, pages = {610--621}, year = {1973},
+}
+@inproceedings{sculley_debt_2015,
+  author = {Sculley, D. and Holt, Gary and Golovin, Daniel and others},
+  title = {Hidden Technical Debt in Machine Learning Systems},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2015},
+}
+@article{zaharia_mlflow_2018,
+  author = {Zaharia, Matei and Chen, Andrew and Davidson, Aaron and others},
+  title = {Accelerating the Machine Learning Lifecycle with {MLflow}},
+  journal = {IEEE Data Engineering Bulletin},
+  volume = {41}, number = {4}, pages = {39--45}, year = {2018},
+}
+@misc{fastapi_docs,
+  author = {Ram{\'i}rez, Sebasti{\'a}n},
+  title = {{FastAPI} documentation},
+  howpublished = {\url{https://fastapi.tiangolo.com/}},
+}
+@misc{azure_aci_docs,
+  author = {{Microsoft}},
+  title = {Azure Container Instances documentation},
+  howpublished = {\url{https://learn.microsoft.com/azure/container-instances/}},
+}
+\end{filecontents*}
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,tabularx,array}
+\usepackage{xcolor}
+\usepackage{caption,subcaption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{1.5em}
+\graphicspath{{figures/}}
+
+% "In progress" box for the MLOps steps that are not finished yet
+\newcommand{\inprogress}[1]{%
+  \par\smallskip\noindent
+  \fcolorbox{orange!70!black}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+    \textbf{\textcolor{orange!70!black}{In progress.}} #1}}\par\smallskip}
+
+% ---------------------------------------------------------------------
+% Title
+% ---------------------------------------------------------------------
+\title{\textbf{Diabetic Retinopathy Screening from Retinal Fundus Images:\\
+Data Curation, Transfer Learning and Error Analysis}\\[0.6em]
+\large Final project report, Computer Vision}
+
+\author{
+  Mohamed Amine Fourkani\\
+  \small Master in Artificial Intelligence, Faculty of Sciences Semlalia,\\
+  \small Cadi Ayyad University, Marrakech, Morocco
+  \and
+  Mohamed Amine\\
+  \small Master in Artificial Intelligence, Faculty of Sciences Semlalia,\\
+  \small Cadi Ayyad University, Marrakech, Morocco
+  \\[1em]
+  \normalsize Supervised by Pr.\ Issam Qaffou\\
+  \small Academic year 2026/2027
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Diabetic retinopathy (DR) is a leading cause of preventable blindness, and
+screening it requires specialists who are scarce in many regions. We built
+and evaluated a system that grades DR from a single fundus photograph on the
+five-level international scale and decides whether the patient should be
+referred to an ophthalmologist. Working with the public APTOS~2019 dataset
+(3,662 images), we found 131 groups of duplicated photographs, 37 of them
+carrying contradictory grades, and removed 176 images before splitting the
+rest 70/15/15. Three ImageNet-pretrained networks (EfficientNet-B0,
+ResNet-50, DenseNet-121) were fine-tuned with one shared recipe and tracked
+in MLflow. The selected model, ResNet-50, reaches a quadratic weighted kappa
+of 0.908 (95\% bootstrap interval 0.884 to 0.929) on the held-out test set.
+With a referral threshold fixed on the validation set, it detects 93.6\% of
+referable eyes (90.0 to 96.7) at a specificity of 92.5\% (89.5 to 95.3).
+The three architectures cannot be told apart statistically, and retraining
+the same configuration moved test kappa by up to 0.02. Compared with simpler
+baselines, ImageNet pre-training adds 0.047 kappa over the same kind of
+network trained from scratch, and deep learning adds 0.07 to 0.10 over
+hand-crafted colour and texture features, mainly by recognising the severe
+grades. The report also documents the problems we ran into: duplicated and
+conflicting labels, very few severe cases, a preprocessing artifact we
+introduced ourselves and later removed, results that changed between
+identical runs, and a referral threshold that did not transfer from
+validation to test. Grad-CAM maps and a training/serving consistency test
+support the final model. The deployment part of the project (model registry,
+API, container and cloud service) is in progress.
+\end{abstract}
+
+\noindent\textbf{Keywords:} diabetic retinopathy; fundus images; transfer
+learning; convolutional neural networks; data curation; quadratic weighted
+kappa; Grad-CAM; MLOps.
+
+\clearpage
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+More than half a billion adults live with diabetes, and the number keeps
+rising~\cite{idf_atlas_2021}. Over the years, high blood sugar damages the
+small vessels of the retina. The first signs are micro-aneurysms and small
+haemorrhages; later come hard exudates, and in the most advanced stage new,
+fragile vessels grow on the retina and can bleed or detach it. A
+meta-analysis estimated that about one person with diabetes in five has some
+degree of diabetic retinopathy, roughly 100 million people in
+2020~\cite{teo_prevalence_2021}. The disease gives no symptoms until it is
+advanced, yet treatment and better control of blood sugar prevent most
+severe vision loss when it is found early. Guidelines therefore ask for a
+retinal examination of every diabetic patient, usually once a year.
+
+The examination itself is simple: a camera photographs the back of the eye
+(a fundus image) and a trained grader reads the photograph. The bottleneck is
+the grader. Specialists are few, particularly outside large cities, so many
+patients wait months or are never screened. Convolutional neural networks
+have been shown to grade fundus photographs with sensitivity and specificity
+close to those of
+ophthalmologists~\cite{gulshan_jama_2016,ting_jama_2017}, and an autonomous
+system has been cleared for use in primary care after a prospective
+trial~\cite{abramoff_idx_2018}. A model that sorts photographs would let
+specialists spend their time on the patients who need them.
+
+Our initial report proposed such a system together with the engineering
+around it: tracked experiments, a versioned model, a web API, a container
+and a cloud deployment. This final report covers the computer vision work,
+which is complete, and the state of the deployment work, which is in
+progress. Most of the effort went into questions that a single accuracy
+figure hides: whether the data could be trusted, whether a difference
+between two models was real, and whether the network looked at lesions or
+at something else. We report what went wrong along the way as well as what
+worked, because several of the problems changed our results.
+
+Our contributions are the following.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item A cleaned version of APTOS~2019: perceptual hashing found 131 groups
+  of duplicated photographs, 37 of them with conflicting grades, and the
+  split keeps every copy of an image on the same side.
+  \item A controlled comparison of three pretrained architectures trained
+  with one recipe, with bootstrap confidence intervals and a repeated run
+  that measures how much results move between identical trainings.
+  \item A referral rule chosen on validation data only, evaluated once on the
+  test set, with an explicit count of the referable eyes it misses.
+  \item An account of a preprocessing artifact that we introduced, detected
+  and removed, with a quantitative Grad-CAM check that the final model does
+  not rely on it.
+  \item Three baselines (majority class, hand-crafted features, a small
+  network trained from scratch) evaluated with the same metrics, which show
+  what deep learning and pre-training add.
+\end{itemize}
+
+\Cref{sec:background} introduces the grading scale and related work.
+\Cref{sec:objectives} states the problem and the objectives.
+\Cref{sec:data} describes the data and how we cleaned it,
+\cref{sec:methods} the methods, and \cref{sec:results} the results.
+\Cref{sec:discussion} discusses them together with the difficulties we met.
+\Cref{sec:mlops} describes the deployment pipeline and its status,
+\cref{sec:ethics} the ethical questions, and \cref{sec:conclusion}
+concludes.
+
+% =====================================================================
+\section{Background and related work}
+\label{sec:background}
+
+\subsection{Grading diabetic retinopathy}
+
+We use the international clinical severity scale of
+\citet{wilkinson_scale_2003}, which is also the scale of our dataset
+(\cref{tab:grades}). Grades~0 and~1 are followed by routine or closer
+monitoring. From grade~2 onwards the eye is \emph{referable}: the patient
+should see an ophthalmologist. The two possible errors of a screening system
+have very different costs. A false negative, a referable eye classified as
+non-referable, can delay treatment until sight is lost. A false positive
+costs an extra specialist visit. A screening system must therefore favour
+sensitivity on referable DR, while keeping enough specificity that the
+specialists are not flooded.
+
+\begin{table}[ht]
+\centering
+\caption{International clinical DR severity scale~\cite{wilkinson_scale_2003}
+and the follow-up it implies. Follow-up actions are indicative.}
+\label{tab:grades}
+\small
+\begin{tabular}{c l l c}
+\toprule
+Grade & Severity & Indicative follow-up & Referable \\
+\midrule
+0 & No DR & Routine rescreening & no \\
+1 & Mild non-proliferative & Closer monitoring & no \\
+2 & Moderate non-proliferative & Referral to an ophthalmologist & yes \\
+3 & Severe non-proliferative & Urgent referral & yes \\
+4 & Proliferative & Urgent referral and treatment & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Grading is hard for people too. \citet{krause_grader_2018} showed that
+ophthalmologists disagree on a noticeable share of images, mostly between
+neighbouring grades, and that the reference standard used for evaluation
+changes the measured performance of a model. We met the same problem in our
+own labels (\cref{sec:duplicates}).
+
+\subsection{Deep learning for DR screening}
+
+\citet{gulshan_jama_2016} trained an Inception network on about 128,000
+graded images and reported, for referable DR, a sensitivity of 90.3\% and a
+specificity of 98.1\% on the EyePACS-1 validation set.
+\citet{ting_jama_2017} validated a similar system on populations of several
+ethnicities. IDx-DR, the first autonomous AI system cleared by the US Food
+and Drug Administration for DR screening, was tested in a prospective trial
+in primary care with pre-specified endpoints of 85\% sensitivity and 82.5\%
+specificity; it reached 87.2\% and 90.7\%~\cite{abramoff_idx_2018}. These
+systems were trained on far more images than we have, and evaluated on other
+populations and with adjudicated labels, so their numbers give context for
+ours but are not directly comparable.
+
+Two techniques from the Kaggle DR competitions are standard practice.
+\citet{graham_kaggle_2015} subtracted a Gaussian-blurred copy of the image
+from itself to remove uneven illumination and make lesions stand out; we use
+this method (\cref{sec:preprocessing}). The competitions also scored entries
+with the quadratic weighted kappa~\cite{cohen_kappa_1968}, which penalises
+an error by the square of its distance on the grade scale and therefore
+treats the grades as ordered. We use it as our main metric.
+
+\subsection{Transfer learning and explanation}
+
+Our models are convolutional networks pretrained on
+ImageNet~\cite{deng_imagenet_2009} and fine-tuned on fundus images. We
+compare three designs: residual connections in
+ResNet-50~\cite{he_resnet_2016}, dense connections in
+DenseNet-121~\cite{huang_densenet_2017}, and compound scaling of depth,
+width and resolution in EfficientNet-B0~\cite{tan_efficientnet_2019}. To see
+which regions drive a prediction we use Grad-CAM~\cite{selvaraju_gradcam_2017},
+which weights the feature maps of the last convolutional block by the
+gradient of the predicted class score.
+
+% =====================================================================
+\section{Problem statement and objectives}
+\label{sec:objectives}
+
+Our research question is: \emph{can a fundus photograph be graded
+automatically on the five-level scale, with a referral decision sensitive
+enough for screening, and can the model be shown to rely on retinal lesions
+rather than on properties of the image acquisition?} The engineering
+counterpart, carried over from the initial report, is to turn the model into
+a reproducible and traceable service~\cite{sculley_debt_2015}.
+
+\Cref{tab:objectives} lists the eight objectives of the initial report and
+their status at the time of writing.
+
+\begin{table}[ht]
+\centering
+\caption{Objectives of the project and their status.}
+\label{tab:objectives}
+\small
+\begin{tabularx}{\textwidth}{c Y l}
+\toprule
+& Objective & Status \\
+\midrule
+O1 & Explore the dataset: class distribution, image sizes and quality & done (\cref{sec:data}) \\
+O2 & Preprocessing pipeline packaged with the model; augmentation for training & done (\cref{sec:preprocessing}) \\
+O3 & Train and compare several CNNs with transfer learning, tracked in MLflow & done (\cref{sec:results}) \\
+O4 & Register the best model in the MLflow Model Registry as \texttt{@champion} & in progress (\cref{sec:o4}) \\
+O5 & Serve the model locally with \texttt{mlflow models serve} & in progress (\cref{sec:o5}) \\
+O6 & FastAPI REST API with image validation and an upload form & in progress (\cref{sec:o6}) \\
+O7 & Docker image of the service & in progress (\cref{sec:o7}) \\
+O8 & Deployment on Azure Container Instances with a public URL & in progress (\cref{sec:o8}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Data}
+\label{sec:data}
+
+\subsection{The APTOS 2019 dataset}
+
+We use the labelled training set of the APTOS~2019 Blindness Detection
+competition~\cite{aptos_2019}: 3,662 fundus photographs taken in rural
+clinics in India with several camera models, each graded on the scale of
+\cref{tab:grades}. The competition test images have no public labels and
+were not used. All work ran in Kaggle notebooks, where the dataset is
+available directly and a free NVIDIA T4 GPU can be used.
+
+The grades are strongly imbalanced (\cref{fig:classdist}): half of the
+images show no retinopathy, and the severe grade makes up only 5\% of the
+data. The photographs also differ a lot in format. We counted 17 different
+resolutions, from 474\,$\times$\,358 to 4,288\,$\times$\,2,848 pixels; the
+most common, 1,050\,$\times$\,1,050, covers 974 images. Many images do not
+show the whole circular retina: the camera frame cuts it at the top and the
+bottom, which later caused the artifact described in \cref{sec:artifact}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{01_class_distribution.jpg}
+\caption{Grade distribution of the 3,662 labelled APTOS~2019 images
+(1,805 / 370 / 999 / 193 / 295).}
+\label{fig:classdist}
+\end{figure}
+
+\subsection{Image quality}
+\label{sec:quality}
+
+We measured the brightness of the retina pixels and a sharpness score, the
+variance of the Laplacian of the image (\cref{fig:quality}). A first reading
+suggested that a group of images was badly blurred. Looking at them showed
+that the blurriest images were almost exactly the darkest ones: a dark image
+has little contrast, so the Laplacian finds few edges whatever the focus.
+The sharpness score was mostly measuring darkness, and we stopped treating
+blur as a separate problem. The darkest images belong mainly to grades~2
+to~4, which was one more reason to use a contrast enhancement step.
+We kept dark images, because a deployed service will receive them too.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{01_size_brightness_sharpness.jpg}
+\caption{Resolution, brightness and Laplacian sharpness of the 3,662 images.
+Low sharpness and low brightness largely pick out the same photographs.}
+\label{fig:quality}
+\end{figure}
+
+\subsection{Duplicated photographs and conflicting grades}
+\label{sec:duplicates}
+
+When an image appears twice, once in the training set and once in the test
+set, the model is tested on a photograph it has already seen, and the test
+score is inflated. We therefore searched for near-identical images before
+splitting. Hashing whole images does not work for fundus photographs, since
+all of them are a bright disc on a black background and look alike at low
+resolution. We first cropped the black border, then computed a 256-bit
+perceptual hash of the grey-level retina (the signs of the 16\,$\times$\,16
+lowest frequencies of a discrete cosine transform of the image reduced to
+64\,$\times$\,64). The distance between two images is the number of
+differing bits.
+
+The distribution of each image's distance to its nearest neighbour settled
+the threshold for us (\cref{fig:duphist}). It has two separate groups: 270
+images at distance 0 to 4, then nothing until 16, where ordinary different
+photographs begin. Any threshold between 5 and 15 gives the same result; we
+used 12. We checked the decision by looking at image pairs. The least
+similar pairs accepted as duplicates are the same photograph, sometimes at
+another resolution; the most similar pairs rejected (distance 16 to 18) are
+different eyes with different vessel patterns, which look alike only because
+they are healthy retinas taken with the same camera.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{01_duplicate_histogram.jpg}
+\caption{Hash distance from each image to its most similar other image. The
+isolated group at 0 to 4 contains the duplicates; distinct photographs start
+at 16.}
+\label{fig:duphist}
+\end{figure}
+
+Grouping the pairs gave 131 groups of copies covering 270 images. In 37
+groups the copies carried \emph{different grades}. This was the first sign
+that the labels themselves are noisy. The conflicts were almost always
+between neighbouring grades (2 and 3, 3 and 4, 1 and 2), the same pattern
+of disagreement that \citet{krause_grader_2018} describe among
+ophthalmologists. Since we could not know which grade was right, we removed
+every conflicting group entirely. In the consistent groups we kept the copy
+with the highest resolution. In total 176 images (4.8\%) were removed, and
+3,486 remained.
+
+The removals were not spread evenly (\cref{tab:cleaning}). Grade~0 lost
+0.5\% of its images, the severe grade 13.5\%. Duplicates are concentrated in
+the diseased grades, so a split that ignored them would have leaked exactly
+the cases that are hardest and rarest.
+
+\begin{table}[ht]
+\centering
+\caption{Effect of duplicate removal and the final stratified split.}
+\label{tab:cleaning}
+\small
+\begin{tabular}{l r r r r r r}
+\toprule
+Grade & Original & Removed & Kept & Train & Validation & Test \\
+\midrule
+0 No DR & 1,805 & 9 (0.5\%) & 1,796 & 1,258 & 269 & 269 \\
+1 Mild & 370 & 32 (8.6\%) & 338 & 236 & 51 & 51 \\
+2 Moderate & 999 & 78 (7.8\%) & 921 & 645 & 138 & 138 \\
+3 Severe & 193 & 26 (13.5\%) & 167 & 117 & 25 & 25 \\
+4 Proliferative & 295 & 31 (10.5\%) & 264 & 184 & 40 & 40 \\
+\midrule
+Total & 3,662 & 176 (4.8\%) & 3,486 & 2,440 & 523 & 523 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Split}
+
+The 3,486 images were split into training (70\%), validation (15\%) and
+test (15\%) sets, stratified by grade with a fixed seed (42). Since only one
+copy of each duplicate group survived, no photograph can appear in two sets.
+We verified it: the most similar pair of images across two different sets is
+at hash distance 18, above the duplicate threshold. The validation set is
+used for early stopping and for every choice in the project; the test set is
+used only to report.
+
+The size of the test set was a compromise. With 15\%, the test set holds 25
+severe images; with 10\% it would have held about 17. Even 25 is few: each
+severe image is worth four points of recall on that grade, and the per-grade
+results in \cref{sec:results} must be read with this in mind.
+
+% =====================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Preprocessing}
+\label{sec:preprocessing}
+
+Every image goes through the same steps. The black border is cropped
+(pixels with a grey level of at most 10 are background), the retina is
+padded with black to a square, and the square is resized to
+384\,$\times$\,384 pixels. We chose 384 rather than the usual 224 because
+micro-aneurysms, which separate grade~1 from grade~2, are only a few pixels
+wide and many disappear at 224. The contrast is then enhanced with the
+method of \citet{graham_kaggle_2015}: from each pixel we subtract the local
+average colour, estimated with a Gaussian blur of standard deviation
+$\sigma = 384/30$, and rescale,
+\begin{equation}
+  J = 4\,\bigl(I - \bar I_\sigma\bigr) + 128 .
+\end{equation}
+Uneven illumination disappears and small bright or dark lesions stand out.
+Finally the image is normalised with the ImageNet channel means and standard
+deviations. The code lives in a single module, \texttt{dr\_lib.py}, which is
+logged with every training run and will be packaged with the model for the
+API, so that training and serving share the same preprocessing code.
+
+\subsection{A preprocessing artifact of our own}
+\label{sec:artifact}
+
+In our first training run, the local average $\bar I_\sigma$ was a plain
+Gaussian blur of the padded image, followed by a circular mask at 90\% of
+the radius to hide the bright ring that the subtraction leaves at the edge
+of the retina. The figure that shows each grade before and after
+preprocessing revealed a problem we had not expected
+(\cref{fig:artifact}, top). On retinas cut off by the camera frame, bright
+white and blue bands appeared along the flat top and bottom edges. The blur
+mixes the black padding into the local average, so the average is too dark
+near any edge and the subtraction makes the edge bright. The circular mask
+removed the ring on round edges but could not touch the straight cuts, which
+lie inside the circle.
+
+The bands depend on the camera, and in
+APTOS the camera is linked to the clinic and therefore to the distribution
+of grades. A network could learn to recognise the bands and score well
+without looking at a single lesion. We changed the local average so that it
+is computed over retina pixels only. With $M$ the binary mask of retina
+pixels and $G_\sigma$ a Gaussian blur,
+\begin{equation}
+  \bar I_\sigma = \frac{G_\sigma * (I\,M)}{G_\sigma * M},
+\end{equation}
+so the black background no longer enters the average. The background is
+then set to black after a small erosion of the mask, which removes the
+anti-aliased edge. The bands disappeared (\cref{fig:artifact}, bottom), and
+all models were retrained. The first run is kept only as a record. Its
+kappa values were close to the later ones (\cref{tab:runs}), so the score
+did not depend on the bands, but we only know this because we checked.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{02_run1_preprocessing_artifact.jpg}\\[2pt]
+\includegraphics[width=\textwidth]{02_run2_preprocessing.jpg}
+\caption{One image per grade before (first and third rows) and after
+preprocessing. Top pair: the first version, with bright bands along the
+edges where the camera cut the retina (grades 1 to 4). Bottom pair: the
+corrected version, where the local average uses retina pixels only.}
+\label{fig:artifact}
+\end{figure}
+
+\subsection{Architectures and training recipe}
+
+We fine-tuned three ImageNet-pretrained networks from the \texttt{timm}
+library~\cite{wightman_timm_2019} in PyTorch~\cite{paszke_pytorch_2019}:
+EfficientNet-B0 (about 4.0 million parameters), ResNet-50 (23.5 million) and
+DenseNet-121 (7.0 million), each with a new five-class output layer. To make
+the comparison fair, all three used exactly the same recipe:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item AdamW~\cite{loshchilov_adamw_2019} with learning rate
+  $3\times10^{-4}$, weight decay $10^{-5}$ and cosine
+  decay~\cite{loshchilov_sgdr_2017}; batch size 16 with mixed
+  precision~\cite{micikevicius_amp_2018};
+  \item at most 15 epochs, with early stopping when the validation kappa had
+  not improved for 4 epochs, and the weights of the best epoch restored;
+  \item random horizontal and vertical flips, a rotation of any angle with
+  probability 0.7, and brightness and contrast changes of up to 10\%, during
+  training only (a retina has no fixed orientation);
+  \item the same random seed (42).
+\end{itemize}
+
+\paragraph{Class imbalance.} The cross-entropy loss is weighted per grade by
+$1/\sqrt{f_g}$, where $f_g$ is the frequency of grade $g$ in the training
+set, normalised so that the weights average 1. This gives weights of 0.47,
+1.09, 0.66, 1.55 and 1.23 for grades 0 to 4. Full inverse-frequency weighting
+would give the severe grade about eleven times the weight of grade~0, which
+tends to make training unstable; the square root keeps the ratio near three.
+
+\subsection{Evaluation}
+\label{sec:evaluation}
+
+The main metric is the quadratic weighted kappa (QWK) between true and
+predicted grades~\cite{cohen_kappa_1968}. We also report accuracy, macro
+F1 and the recall of each grade. For the referral decision, the referral
+score of an image is the predicted probability of a referable grade,
+$P(2)+P(3)+P(4)$. We report its ROC AUC and the sensitivity and
+specificity of the referral rule described in \cref{sec:referral}.
+
+\paragraph{Selection on validation only.} The model, the referral threshold
+and the hyper-parameters of the baselines are all chosen on the validation
+set. The test set is used once, to report. This matters more than usual in
+our case, because the differences between candidates turned out to be small
+enough for a choice made on the test set to be a choice of noise.
+
+\paragraph{Confidence intervals.} We resample the 523 test images with
+replacement 2,000 times and recompute each metric; the 2.5th and 97.5th
+percentiles give a 95\% interval~\cite{efron_bootstrap_1993}. The same
+resampled sets are used for every model, so the interval of a
+\emph{difference} between two models is also valid (paired bootstrap). We
+call a difference established only when its interval excludes zero.
+
+\paragraph{Grad-CAM and a border check.} Grad-CAM maps are computed on the
+last convolutional block of the selected model for the predicted grade. To
+test whether the model relies on the image border, where the artifact of
+\cref{sec:artifact} lived, we measure for each test image the share of the
+Grad-CAM mass that falls in a band along the retina border (8\% of the image
+size wide) and divide it by the share of the retina that the band covers. A
+ratio near 1 means the border receives its proportional share of attention;
+a ratio well above 1 means the model looks at the border.
+
+\paragraph{Training/serving consistency.} For the Grad-CAM analysis the test
+images are preprocessed again from the raw files with \texttt{dr\_lib.py},
+the path the API will use, instead of the cached images of training. We
+compare the resulting probabilities with those saved during training.
+
+\paragraph{Experiment tracking.} Every training run is logged in
+MLflow~\cite{zaharia_mlflow_2018}: parameters, per-epoch curves, final
+metrics, confusion matrix, weights, per-image predictions and the
+preprocessing module. The analysis and the baselines are logged in the same
+experiment, and the selected run is tagged together with its referral
+threshold.
+
+\subsection{Baselines}
+\label{sec:baselines-methods}
+
+Three baselines use the same split, preprocessing, class weights and
+referral rule as the selected model.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Majority class.} Always predict grade~0. It never refers
+  anyone and has a kappa of 0 by construction.
+  \item \textbf{Hand-crafted features.} 87 features per image: colour
+  statistics and HSV histograms of the retina; percentiles of the enhanced
+  green channel and the share of very bright pixels (exudates), very dark
+  pixels (haemorrhages) and yellow-white pixels; local binary pattern
+  histograms~\cite{ojala_lbp_2002} and grey-level co-occurrence
+  statistics~\cite{haralick_glcm_1973}; and edge density. They feed a
+  multinomial logistic regression and an RBF support vector machine, each
+  with its regularisation strength chosen on validation kappa. The better of
+  the two on validation is the retained classical baseline.
+  \item \textbf{Small CNN from scratch.} Five blocks of two 3\,$\times$\,3
+  convolutions with batch normalisation, then global pooling, dropout and a
+  linear layer (2.4 million parameters), randomly initialised and trained
+  with exactly the recipe above. Its comparison with ResNet-50 isolates
+  ImageNet pre-training, together with depth.
+\end{itemize}
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Comparison of the three architectures}
+
+\Cref{tab:archs} gives the results of the official training run. The three
+networks reach a validation kappa between 0.926 and 0.934 and a test kappa
+between 0.894 and 0.913. ResNet-50 is selected because it has the highest
+validation kappa, by 0.0002 over EfficientNet-B0. On test, DenseNet-121 has
+the highest kappa and accuracy. All models overfit after about ten epochs:
+train kappa climbs to between 0.94 and 0.99 while validation kappa stays near
+0.93 (\cref{fig:curves}), and early stopping keeps the best epoch.
+
+\begin{table}[ht]
+\centering
+\caption{Architecture comparison (official run, test set unless stated).
+Sensitivity and specificity are those of the argmax rule (refer when the
+predicted grade is at least 2). CPU latency: one 384\,px image, median of 10
+runs on the Kaggle CPU.}
+\label{tab:archs}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c c c c c}
+\toprule
+Model & Val QWK & Test QWK & Accuracy & Ref.\ AUC & Sens. & Spec. & CPU latency \\
+\midrule
+ResNet-50 (selected) & \textbf{0.934} & 0.908 & 0.830 & \textbf{0.985} & \textbf{0.931} & 0.928 & 204 ms \\
+EfficientNet-B0 & 0.934 & 0.894 & 0.795 & 0.981 & 0.847 & 0.953 & \textbf{63 ms} \\
+DenseNet-121 & 0.926 & \textbf{0.913} & \textbf{0.847} & 0.983 & 0.887 & 0.953 & 1,189 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{02_run3_resnet50_curves.jpg}
+\caption{Training curves of ResNet-50. Validation kappa stops improving
+after epoch 10 while the training loss keeps falling.}
+\label{fig:curves}
+\end{figure}
+
+Two practical differences matter for deployment. EfficientNet-B0 is three
+times faster than ResNet-50 on a CPU. DenseNet-121 took about 1.2 seconds per
+image in all three of our runs, six times longer than ResNet-50, although on
+a local CPU at 224 pixels the gap was only about 1.3 times. We have not found
+the cause, and we will measure latency again on the deployment target.
+
+\subsection{Are the differences real?}
+\label{sec:uncertainty}
+
+\paragraph{Bootstrap intervals.} The paired bootstrap says no
+(\cref{fig:intervals}). Against ResNet-50 (test kappa 0.908, interval 0.884
+to 0.929), the kappa difference is $-0.014$ for EfficientNet-B0 (interval
+$-0.034$ to $0.006$) and $+0.005$ for DenseNet-121 ($-0.015$ to $0.025$).
+Averaging the three models' probabilities gives 0.916 (0.892 to 0.936), a
+gain of $+0.009$ ($-0.007$ to $0.025$) that is not established either. All
+intervals contain zero.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{03_qwk_intervals.jpg}
+\caption{Test kappa with 95\% bootstrap intervals. The intervals overlap
+widely; the ensemble (grey) is shown for information only.}
+\label{fig:intervals}
+\end{figure}
+
+\paragraph{Repeated runs.} We had not planned a second identical run. It
+happened because the training notebook was saved a second time on Kaggle,
+which re-ran it from scratch with the same code and the same seed. The
+results changed (\cref{tab:runs}): EfficientNet-B0's test kappa went from
+0.915 to 0.894, and in the earlier run ResNet-50 was first on validation
+and last on test. Training
+on a GPU is not bit-for-bit reproducible, because some cuDNN operations are
+non-deterministic, and the small differences grow over epochs. The
+run-to-run variation of a single configuration, up to 0.02 kappa, is as
+large as the gap between architectures. We therefore make no claim that one
+architecture is better than another on this data. We report the later run as
+the official one, because it is the run stored in MLflow and used by every
+later analysis.
+
+\begin{table}[ht]
+\centering
+\caption{Validation / test kappa of the three training runs. Run 1 used the
+preprocessing with the edge artifact; runs 2 and 3 used identical code and
+seed. Run 3 is the official run.}
+\label{tab:runs}
+\small
+\begin{tabular}{l c c c}
+\toprule
+Model & Run 1 (artifact) & Run 2 & Run 3 (official) \\
+\midrule
+EfficientNet-B0 & 0.915 / 0.885 & 0.926 / 0.915 & 0.934 / 0.894 \\
+ResNet-50 & 0.913 / 0.897 & 0.936 / 0.899 & 0.934 / 0.908 \\
+DenseNet-121 & 0.927 / 0.918 & 0.931 / 0.916 & 0.926 / 0.913 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Choosing the referral rule}
+\label{sec:referral}
+
+Our first referral rule was a threshold on the referral score set on the
+validation set to give exactly 90\% sensitivity. On the test set it gave
+86\% to 91\% depending on the model: below target in most cases. This is
+what one should expect. A threshold placed exactly at the target on about
+200 referable validation images falls below it about half of the time on new
+data. We then compared four rules, all fixed on validation: argmax, and
+thresholds for 90\%, 95\% and 97.5\% validation sensitivity. Before looking
+at the test column, we chose the 95\% rule, as the most specific rule that
+keeps a margin above 90\% sensitivity on validation.
+
+\Cref{tab:referral} shows the outcome for ResNet-50. With a threshold of
+0.459, the model detects 93.6\% of referable test eyes (90.0 to 96.7) at a
+specificity of 92.5\% (89.5 to 95.3). In absolute numbers it misses 13 of
+the 203 referable eyes and sends 24 of the 320 non-referable patients to a
+specialist without need. The 90\% rule again fell short on test (91.1\%),
+which supports the decision to aim higher. \Cref{fig:roc} places the four
+rules on the ROC curve.
+
+\begin{table}[ht]
+\centering
+\caption{Referral rules for ResNet-50, chosen on validation, with test
+results and 95\% bootstrap intervals. The test set has 203 referable and 320
+non-referable eyes.}
+\label{tab:referral}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l c c c c c c}
+\toprule
+Rule & Thr. & Val sens./spec. & Test sensitivity & Test specificity & Missed & False ref. \\
+\midrule
+argmax & -- & 0.931 / 0.950 & 0.931 [0.893, 0.962] & 0.928 [0.898, 0.955] & 14 & 23 \\
+90\% val.\ sens. & 0.599 & 0.901 / 0.956 & 0.911 [0.870, 0.946] & 0.953 [0.929, 0.975] & 18 & 15 \\
+\textbf{95\% val.\ sens.} & \textbf{0.459} & 0.951 / 0.941 & \textbf{0.936 [0.900, 0.967]} & \textbf{0.925 [0.895, 0.953]} & \textbf{13} & \textbf{24} \\
+97.5\% val.\ sens. & 0.357 & 0.975 / 0.922 & 0.951 [0.919, 0.978] & 0.922 [0.891, 0.950] & 10 & 25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{03_referral_roc.jpg}
+\caption{ROC curve of the referral score of ResNet-50 on validation and
+test, with the four rules. The axes are zoomed on the region of interest.}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Errors}
+\label{sec:errors}
+
+Of the 523 test images, ResNet-50 grades 434 exactly, 70 with an error of one
+grade and 19 with an error of two grades or more (\cref{fig:confusion}).
+Only one referable eye is called ``No DR''. The weak grades are Mild (recall
+0.53, mostly predicted as Moderate), Severe (0.52) and Proliferative (0.53),
+both often predicted as Moderate. These are the pairs on which the duplicated
+images disagreed in \cref{sec:duplicates}, so part of this confusion is
+probably label noise rather than model error.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.48\textwidth]{02_run3_resnet50_confusion.jpg}
+\caption{Test confusion matrix of ResNet-50 (counts).}
+\label{fig:confusion}
+\end{figure}
+
+Eleven of the 13 missed referable eyes are Moderate images predicted as
+Mild, a borderline case between monitoring and referral. Two misses are
+serious (\cref{fig:missed}). A proliferative eye was called Mild with a
+referral score of 0.15; even after enhancement, its lesions are hard to see.
+A moderate eye was called No DR with full confidence, and we could not find a
+lesion on it ourselves; it may be mislabelled, but we cannot verify this.
+
+Image quality does not explain the errors. Within the same grade, the
+darker half of the images is not consistently harder: the error rate is
+higher for dark images in grades 0 and 2 (4\% against 2\%, 22\% against
+15\%) and slightly lower in grades 1, 3 and 4.
+
+\subsection{Where does the model look?}
+\label{sec:gradcam}
+
+On moderate and severe eyes, the Grad-CAM maps sit on the exudates and
+haemorrhages (\cref{fig:gradcam}). For healthy eyes the maps are diffuse,
+which is expected: there is no lesion to point at. The border check
+supports this reading (\cref{fig:border}). The median border ratio over the
+523 test images is 0.48, so the retina border receives less than half of its
+proportional share of attention, and only 2.9\% of the Grad-CAM mass falls
+outside the retina on average. The check is not a clean pass for every
+image. Fewer than one image in ten has a ratio above 1, and the mild example
+in \cref{fig:gradcam} has hot spots near the flat edges cut by the camera.
+Grad-CAM maps are coarse (12\,$\times$\,12 cells for ResNet-50 at 384
+pixels), so they show regions, not individual lesions.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{03_gradcam_correct_wide.jpg}
+\caption{One correctly graded test image per grade (top) and the Grad-CAM map
+of the predicted grade on the preprocessed image (bottom).}
+\label{fig:gradcam}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{03_gradcam_missed_top3.jpg}
+\caption{Three missed referable eyes: a proliferative and a severe eye
+predicted as Mild, and a moderate eye predicted as No DR with full
+confidence.}
+\label{fig:missed}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{03_gradcam_border_ratio.jpg}
+\caption{Border attention ratio of ResNet-50 over the 523 test images (1 =
+proportional share). Most images lie well below 1.}
+\label{fig:border}
+\end{figure}
+
+\paragraph{Training/serving consistency.} Preprocessing the test images
+again from the raw files with \texttt{dr\_lib.py} gave probabilities within
+0.007 of those saved during training (which used mixed precision), and the
+same predicted grade for all 523 images. The serving path reproduces the
+training pipeline.
+
+\subsection{Comparison with baselines}
+\label{sec:baselines-results}
+
+\Cref{tab:baselines} and \cref{fig:baselines} compare the selected model with
+the three baselines. Each step adds a measurable amount. Hand-crafted
+features reach a kappa of 0.81 to 0.83, a network learned from the data
+alone 0.86, and the pretrained ResNet-50 0.91. Every paired kappa gain of
+ResNet-50 is established: $+0.074$ (0.042 to 0.107) over logistic
+regression, $+0.097$ (0.065 to 0.130) over the SVM, and $+0.047$ (0.023 to
+0.076) over the small CNN trained from scratch.
+
+\begin{table}[ht]
+\centering
+\caption{Selected model against the baselines on the test set (95\% bootstrap
+intervals). Referral: threshold at 95\% validation sensitivity for every
+method.}
+\label{tab:baselines}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{Y c c c c c}
+\toprule
+Method & Test QWK & Macro F1 & Ref.\ AUC & Ref.\ sensitivity & Ref.\ specificity \\
+\midrule
+Majority class & 0.000 & 0.136 & 0.500 & 0.000 & 1.000 \\
+Features + logistic regression & 0.834 [0.800, 0.867] & 0.556 & 0.961 & 0.906 [0.866, 0.945] & 0.866 [0.827, 0.902] \\
+Features + SVM (retained) & 0.811 [0.778, 0.843] & 0.486 & 0.960 & 0.916 [0.873, 0.951] & 0.875 [0.838, 0.910] \\
+Small CNN from scratch & 0.861 [0.825, 0.893] & 0.578 & 0.979 & 0.951 [0.918, 0.979] & 0.909 [0.876, 0.940] \\
+ResNet-50, pretrained & \textbf{0.908 [0.884, 0.929]} & \textbf{0.680} & \textbf{0.985} & 0.936 [0.900, 0.967] & \textbf{0.925 [0.895, 0.953]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{04_baselines_qwk.jpg}
+\caption{Test kappa of the selected model and the baselines, with 95\%
+bootstrap intervals.}
+\label{fig:baselines}
+\end{figure}
+
+The hand-crafted features are better than we expected for the referral
+decision alone (AUC 0.96). Their weakness is the advanced grades
+(\cref{fig:baselineconf}). The SVM predicts 88\% of severe eyes as Moderate
+and recognises none of them; its recall on proliferative eyes is 0.20.
+ResNet-50 recognises about half of each. Most of what deep learning adds here is
+the separation of the advanced grades. The classical model relies mainly on
+texture and edges (edge density, local binary patterns, co-occurrence
+homogeneity, gradient magnitude), with two colour statistics among its 15
+most used features (\cref{fig:features}), so it is not mainly recognising the
+camera.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{04_baselines_confusion.jpg}
+\caption{Test confusion matrices in percent of each true grade: hand-crafted
+features with SVM, small CNN from scratch, and ResNet-50.}
+\label{fig:baselineconf}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{04_feature_importance.jpg}
+\caption{The 15 hand-crafted features with the largest logistic regression
+coefficients (standardised features, summed over the five grades).}
+\label{fig:features}
+\end{figure}
+
+The SVM was retained because it won on validation
+(0.857 against 0.850), but logistic regression did better on test (0.834
+against 0.811), the same kind of reversal we saw between architectures. And
+the small CNN was still improving when the 15-epoch budget ran out: its best
+epoch was the last one (\cref{fig:smallcnn}). Its kappa is therefore a lower
+bound, and the measured gain of pre-training may overstate the true gain,
+a consequence of giving every network the same 15-epoch budget.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{04_small_cnn_curves.jpg}
+\caption{Small CNN trained from scratch: the validation kappa is still rising
+at epoch 15.}
+\label{fig:smallcnn}
+\end{figure}
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the results say}
+
+A pretrained network fine-tuned on 2,440 cleaned images grades DR with a
+kappa of about 0.91 and, with a threshold chosen on validation, detects about
+94\% of referable eyes at 92.5\% specificity. Both figures clear the
+pre-specified endpoints of the IDx-DR trial (85\% and
+82.5\%)~\cite{abramoff_idx_2018}, but the comparison stops there: that trial
+was prospective, in another population, with adjudicated reference grades,
+while our test set is a held-out part of the same dataset. The same caution
+applies to \citet{gulshan_jama_2016}, whose specificity of 98.1\% at 90.3\%
+sensitivity was obtained with about fifty times more training images and
+labels graded several times.
+
+The choice of architecture mattered less than we assumed when we planned the
+project. The three networks are statistically indistinguishable, and two
+identical runs differed as much as two architectures. What changed results
+clearly was elsewhere: pre-training (+0.047 kappa over the same kind of
+network from scratch), deep features rather than hand-crafted ones (+0.07 to
++0.10), and, for the referral decision, where the threshold is placed. For a
+screening service, latency then becomes a fair argument. EfficientNet-B0
+would be a reasonable choice if CPU cost mattered more than the rule we fixed
+in advance, and DenseNet-121 is hard to defend at 1.2 seconds per image
+without a better accuracy.
+
+\subsection{Difficulties and what we learned}
+
+\Cref{tab:difficulties} collects the problems we met. Most of them were not
+visible in the headline numbers; we found them by looking at images, at
+intervals, or at a second run.
+
+\begin{table}[ht]
+\centering
+\caption{Difficulties met during the project, how we found them and what we
+did.}
+\label{tab:difficulties}
+\small
+\begin{tabularx}{\textwidth}{c Y Y Y}
+\toprule
+& Difficulty & How we noticed & What we did \\
+\midrule
+D1 & 131 duplicate groups, 37 with conflicting grades & Perceptual hashing before the split & Removed conflicting groups, kept one copy of the others, verified no leak between sets \\
+D2 & Very few severe cases (25 in the test set) & Split statistics & 15\% test fraction instead of 10\%; per-grade results reported with caveats; bootstrap intervals \\
+D3 & Bright bands at the camera cut, created by our preprocessing & Visual check of preprocessed images & Local average over retina pixels only; retrained; Grad-CAM border check \\
+D4 & Same code and seed, different results & An unplanned second run & Treated as noise; no ranking of architectures; official run fixed \\
+D5 & The 90\% referral threshold missed its target on test & Test sensitivity of 86\% to 91\% & Threshold at 95\% validation sensitivity, chosen before looking at test \\
+D6 & Sharpness score confounded with darkness & Looking at the ``blurry'' images & Dropped blur as a separate claim; kept dark images \\
+D7 & Small CNN still improving at the end of training & Its best epoch was the last & Result reported as a lower bound \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The artifact (D3) taught us the most. We introduced it ourselves while
+following a standard method, and nothing in the metrics revealed it. The
+first run even scored about as well as the corrected ones. We saw it only
+because the notebook drew one preprocessed image per grade, and someone
+looked at the picture. The same applies to the duplicates (D1): APTOS is
+widely used, and its duplicates are easy to miss unless one searches for
+them. The non-determinism (D4) was the least comfortable finding, because it
+means that a single run cannot rank models whose scores differ by 0.01 or
+0.02, which is what most model comparisons on small datasets look like.
+
+\subsection{Limitations}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{One dataset, no external validation.} All images come from
+  clinics in one country and a few cameras. Performance on other populations
+  and devices is unknown.
+  \item \textbf{Label noise.} The 37 conflicting groups show that some grades
+  are uncertain. The test labels carry the same noise, which limits how much
+  any measured difference can mean.
+  \item \textbf{Small rare classes.} With 25 severe and 40 proliferative test
+  images, per-grade recall is imprecise.
+  \item \textbf{Single runs per configuration.} We measured the run-to-run
+  variation once, by accident; a proper study would average several seeds.
+  \item \textbf{Coarse explanations.} Grad-CAM shows regions of about 32
+  pixels, and a low border ratio does not prove that the model never uses
+  acquisition cues.
+  \item \textbf{Open questions.} The latency of DenseNet-121 is unexplained,
+  and the from-scratch baseline was not trained to convergence.
+\end{itemize}
+
+% =====================================================================
+\section{MLOps pipeline}
+\label{sec:mlops}
+
+The second half of the project turns the selected model into a service.
+\Cref{fig:pipeline} shows the architecture planned in the initial report.
+The computer vision work has already put several pieces in place: every run
+is tracked in MLflow, the selected ResNet-50 run is tagged together with its
+referral threshold of 0.459, the preprocessing module is stored with the
+model, and the consistency test of \cref{sec:gradcam} shows that preprocessing
+raw images reproduces the training pipeline. The five steps below are in
+progress, and their subsections will be completed with the implementation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.5cm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=1cm, text width=2.5cm, fill=blue!5},
+  done/.style={box, fill=green!10},
+  wip/.style={box, fill=orange!10, dashed},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[done] (data) {Fundus images\\+ grades};
+\node[done, right=of data] (nb) {Notebooks\\preprocessing + CNN};
+\node[done, right=of nb] (track) {MLflow tracking\\runs, metrics, artifacts};
+\node[wip, right=of track] (reg) {Model registry\\\texttt{@champion} (O4)};
+\node[wip, below=of reg] (serve) {\texttt{mlflow models serve} (O5)};
+\node[wip, left=of serve] (api) {FastAPI\\API + upload form (O6)};
+\node[wip, left=of api] (docker) {Docker image (O7)};
+\node[wip, left=of docker] (aci) {Azure Container Instances (O8)};
+\draw[arr] (data) -- (nb);
+\draw[arr] (nb) -- (track);
+\draw[arr] (track) -- (reg);
+\draw[arr] (reg) -- (serve);
+\draw[arr] (serve) -- (api);
+\draw[arr] (api) -- (docker);
+\draw[arr] (docker) -- (aci);
+\end{tikzpicture}
+\caption{Pipeline from the images to the cloud endpoint. Green: done; orange,
+dashed: in progress.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{O4: Model registry}
+\label{sec:o4}
+The selected ResNet-50 will be registered in the MLflow Model Registry and
+given the alias \texttt{@champion}, wrapped as a custom \texttt{pyfunc}
+model that contains \texttt{dr\_lib.py}, so that it accepts a raw image and
+returns the grade, the five probabilities and the referral decision at
+threshold 0.459.
+\inprogress{Registration, model signature and input example to be added.
+Already done: the run is tagged \texttt{selected = true} with
+\texttt{ref\_threshold\_final = 0.459} in MLflow.}
+
+\subsection{O5: Local serving}
+\label{sec:o5}
+The registered model will first be served with \texttt{mlflow models serve}
+to check its predictions on test images against the values in this report.
+\inprogress{Serving test, example request and response to be added.}
+
+\subsection{O6: REST API and upload form}
+\label{sec:o6}
+A FastAPI~\cite{fastapi_docs} application will load the model once at
+start-up, reject files that are not valid images, and return the grade, its
+label, the probabilities, the referral flag and the model version through
+\texttt{POST /predict}, with \texttt{GET /health}, \texttt{GET /info} and an
+upload page served from the same origin.
+\inprogress{Endpoints, validation rules, screenshots and measured response
+times to be added.}
+
+\subsection{O7: Docker image}
+\label{sec:o7}
+The API and the exported model will be packaged in a Docker image built from
+the dependency versions recorded by MLflow, with a CPU-only build of PyTorch,
+a non-root user and a health check.
+\inprogress{Dockerfile, image size and local test to be added.}
+
+\subsection{O8: Cloud deployment}
+\label{sec:o8}
+The image will be pushed to Azure Container Registry and run on Azure
+Container Instances~\cite{azure_aci_docs} with a public DNS name.
+\inprogress{Deployment script, public URL and latency measured in the cloud
+to be added.}
+
+% =====================================================================
+\section{Ethical and legal considerations}
+\label{sec:ethics}
+
+The system is an educational prototype. It is not clinically validated or
+certified as a medical device and must not replace an ophthalmologist; the
+interface will say so. Retinal photographs are personal health data. The
+dataset we used is public and anonymised, and the planned service will not
+store uploaded images, but a real deployment would have to comply with data
+protection law. The images come from one country and a few cameras, so the
+results in this report must not be generalised without external validation.
+Finally, because a missed case can cost a patient's sight, the referral
+threshold favours sensitivity, and a real system should send uncertain cases
+to a human grader. Even at the chosen threshold, 13 of the 203 referable
+eyes in our test set were missed.
+
+% =====================================================================
+\section{Conclusion and future work}
+\label{sec:conclusion}
+
+We built a diabetic retinopathy grading model from APTOS~2019 and tried to
+make each of its numbers trustworthy. Removing 176 duplicated or
+contradictory images, choosing every setting on validation data, and
+reporting bootstrap intervals led to a simpler conclusion than a ranking of
+architectures. A pretrained CNN reaches a test kappa of 0.908 and, with a
+threshold fixed on validation, refers 93.6\% of referable eyes at 92.5\%
+specificity; pre-training and deep features each bring an established gain;
+the choice among three standard architectures does not. The most useful
+checks were the simplest ones: looking at preprocessed images, which exposed
+an artifact we had created, and looking at a second run, which showed how
+much results move by chance.
+
+The immediate next step is the deployment pipeline of \cref{sec:mlops}.
+Beyond it, the work would benefit most from external validation on another
+dataset such as Messidor-2 or EyePACS, several seeds per configuration, a
+longer training budget for the from-scratch baseline, an image quality check
+that rejects ungradable photographs, and grading at the patient level by
+combining both eyes.
+
+% =====================================================================
+\appendix
+\section{Referral rules for all models}
+\label{app:referral}
+
+\begin{table}[H]
+\centering
+\caption{Test sensitivity and specificity of each referral rule (rules fixed
+on validation), 95\% bootstrap intervals.}
+\small
+\begin{tabular}{l l c c c c}
+\toprule
+Model & Rule & Test sensitivity & Test specificity & Missed & False ref. \\
+\midrule
+\multirow{4}{*}{ResNet-50} & argmax & 0.931 [0.893, 0.962] & 0.928 [0.898, 0.955] & 14 & 23 \\
+& 90\% & 0.911 [0.870, 0.946] & 0.953 [0.929, 0.975] & 18 & 15 \\
+& 95\% & 0.936 [0.900, 0.967] & 0.925 [0.895, 0.953] & 13 & 24 \\
+& 97.5\% & 0.951 [0.919, 0.978] & 0.922 [0.891, 0.950] & 10 & 25 \\
+\midrule
+\multirow{4}{*}{EfficientNet-B0} & argmax & 0.847 [0.796, 0.894] & 0.953 [0.929, 0.975] & 31 & 15 \\
+& 90\% & 0.857 [0.807, 0.902] & 0.953 [0.929, 0.975] & 29 & 15 \\
+& 95\% & 0.926 [0.889, 0.960] & 0.931 [0.902, 0.957] & 15 & 22 \\
+& 97.5\% & 0.951 [0.920, 0.976] & 0.909 [0.877, 0.940] & 10 & 29 \\
+\midrule
+\multirow{4}{*}{DenseNet-121} & argmax & 0.887 [0.841, 0.928] & 0.953 [0.929, 0.976] & 23 & 15 \\
+& 90\% & 0.857 [0.804, 0.903] & 0.956 [0.934, 0.978] & 29 & 14 \\
+& 95\% & 0.926 [0.889, 0.959] & 0.941 [0.914, 0.966] & 15 & 19 \\
+& 97.5\% & 0.980 [0.959, 0.995] & 0.884 [0.848, 0.919] & 4 & 37 \\
+\midrule
+\multirow{4}{*}{Ensemble} & argmax & 0.882 [0.837, 0.924] & 0.947 [0.921, 0.970] & 24 & 17 \\
+& 90\% & 0.852 [0.801, 0.900] & 0.963 [0.941, 0.981] & 30 & 12 \\
+& 95\% & 0.946 [0.914, 0.974] & 0.938 [0.910, 0.963] & 11 & 20 \\
+& 97.5\% & 0.966 [0.939, 0.989] & 0.919 [0.887, 0.947] & 7 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Per-grade recall}
+\label{app:recall}
+
+\begin{table}[H]
+\centering
+\caption{Test recall per grade (official run and baselines).}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+Method & No DR & Mild & Moderate & Severe & Proliferative \\
+\midrule
+ResNet-50 & 0.97 & 0.53 & 0.81 & 0.52 & 0.53 \\
+EfficientNet-B0 & 0.97 & 0.67 & 0.64 & 0.52 & 0.50 \\
+DenseNet-121 & 0.97 & 0.71 & 0.77 & 0.52 & 0.65 \\
+Features + logistic regression & 0.95 & 0.71 & 0.59 & 0.20 & 0.40 \\
+Features + SVM & 0.97 & 0.43 & 0.82 & 0.00 & 0.20 \\
+Small CNN from scratch & 0.96 & 0.61 & 0.75 & 0.08 & 0.48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility}
+\label{app:repro}
+
+All code is in four Kaggle notebooks, run in order. Each one reads the output
+of the previous ones.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l Y Y}
+\toprule
+Notebook & Content & Main outputs \\
+\midrule
+\texttt{01\_data\_preparation} & Exploration, duplicate detection, split & \texttt{train/val/test.csv}, removed duplicates, image statistics \\
+\texttt{02\_model\_training} & Preprocessing module, three CNNs, MLflow tracking & MLflow store, checkpoints, per-image predictions \\
+\texttt{03\_results\_analysis} & Bootstrap, referral rules, errors, Grad-CAM, consistency test & Analysis run in MLflow, figures and tables \\
+\texttt{04\_baselines} & Majority class, hand-crafted features, small CNN & Baseline runs in MLflow, comparison tables \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Software: PyTorch 2.11, timm 1.0.30, MLflow 3.18, scikit-learn and
+scikit-image on Kaggle with an NVIDIA T4 GPU. Seed 42 for the split, the
+training and the bootstrap. GPU training is not bit-for-bit reproducible
+(\cref{sec:uncertainty}); a re-run gives results within about 0.02 kappa.
+
+% =====================================================================
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
